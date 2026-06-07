@@ -1,0 +1,105 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #0B0D11;
+  --bg2:      #0E141C;
+  --bg3:      #151D28;
+  --border:   #1E2A38;
+  --border2:  #2A3848;
+  --text:     #E8EDF2;
+  --text2:    #7A8FA6;
+  --text3:    #4A5F74;
+  --amber:    #F2A93B;
+  --amber2:   #D4872A;
+  --green:    #43D08A;
+  --green2:   #2EB070;
+  --red:      #E84B4B;
+  --blue:     #4B9EE8;
+  --radius:   12px;
+  --radius-sm: 8px;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+button { cursor: pointer; font: inherit; }
+input, select, textarea { font: inherit; color: var(--text); background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 12px; outline: none; transition: border-color .15s; }
+input:focus, select:focus, textarea:focus { border-color: var(--amber); }
+select option { background: var(--bg2); }
+
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase;
+}
+.chip-green  { background: rgba(67,208,138,.12); color: var(--green); border: 1px solid rgba(67,208,138,.2); }
+.chip-amber  { background: rgba(242,169,59,.12); color: var(--amber); border: 1px solid rgba(242,169,59,.2); }
+.chip-red    { background: rgba(232,75,75,.12); color: var(--red); border: 1px solid rgba(232,75,75,.2); }
+.chip-blue   { background: rgba(75,158,232,.12); color: var(--blue); border: 1px solid rgba(75,158,232,.2); }
+.chip-gray   { background: rgba(122,143,166,.10); color: var(--text2); border: 1px solid var(--border); }
+
+/* Leaflet dark override */
+.leaflet-container { background: #0a1520 !important; }
+.leaflet-tile { filter: brightness(.85) saturate(.8) hue-rotate(190deg); }
+.leaflet-control-zoom a { background: var(--bg2) !important; color: var(--text) !important; border-color: var(--border) !important; }
+.leaflet-popup-content-wrapper { background: var(--bg2) !important; color: var(--text) !important; border: 1px solid var(--border) !important; border-radius: var(--radius-sm) !important; }
+.leaflet-popup-tip { background: var(--bg2) !important; }
+
+/* Animations */
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+.fade-in { animation: fadeIn .25s ease forwards; }
+
+/* Scrollable containers */
+.scroll-y { overflow-y: auto; }
+
+/* ── Responsive grid helpers ── */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+
+  .card { padding: 14px; }
+
+  /* Mobile page padding — account for bottom nav */
+  .page-content {
+    padding: 12px 14px 80px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+
+  /* Tables scroll horizontally on mobile */
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* Hide desktop-only elements */
+  .desktop-only { display: none !important; }
+}
+
+@media (min-width: 769px) {
+  .mobile-only { display: none !important; }
+  .page-content { padding: 24px; display: flex; flex-direction: column; gap: 24px; }
+}
